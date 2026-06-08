@@ -34,5 +34,32 @@ Proyect_BFHN/
 2. Correr simulador: `sudo ./Scripts/simulator_auto.sh`
 3. Correr detector: `python3 Scripts/detector_anomalias.py`
 
+## Fase 2 - Detección Avanzada de Ataques
+
+### Nuevos scripts
+- `Scripts/simulador_ataques.sh` — Simula 3 vectores de ataque CAN:
+  - **Flooding**: inunda el bus con cientos de mensajes/segundo
+  - **Replay**: inyecta un payload capturado repetidamente
+  - **Fuzzing**: envía bytes aleatorios en IDs conocidos y desconocidos
+
+- `Scripts/detector_avanzado.py` — Detecta ataques por:
+  - Frecuencia de mensajes (ventana deslizante de 1s)
+  - Repetición de payloads idénticos (replay)
+  - Entropía de Shannon en IDs desconocidos (fuzzing)
+
+### Uso Fase 2
+```bash
+# Terminal 1 - Detector avanzado
+python3 Scripts/detector_avanzado.py
+
+# Terminal 2 - Simular ataque específico
+sudo ./Scripts/simulador_ataques.sh flooding
+sudo ./Scripts/simulador_ataques.sh replay
+sudo ./Scripts/simulador_ataques.sh fuzzing
+
+# O los 3 en secuencia
+sudo ./Scripts/simulador_ataques.sh
+```
+
 ## Estado
-En desarrollo activo - Fase 1 completada
+Fase 2 completada - Detección avanzada de ataques CAN implementada
